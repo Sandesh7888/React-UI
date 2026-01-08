@@ -1,52 +1,28 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 
-export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log({ email, password });
-  };
-
+function Home() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white shadow-lg rounded-xl p-8 w-full max-w-md"
-      >
-        <h2 className="text-2xl font-bold mb-6 text-center">Login</h2>
-
-        <input
-          type="email"
-          placeholder="Email"
-          className="border rounded-lg w-full p-3 mb-4"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-
-        <input
-          type="password"
-          placeholder="Password"
-          className="border rounded-lg w-full p-3 mb-4"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white py-3 rounded-lg"
-        >
-          Login
-        </button>
-
-        <p className="mt-4 text-center">
-          Don’t have an account? <Link to="/register">Register</Link>
-        </p>
-      </form>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold text-gray-900 mb-4">Volunteer Hub</h1>
+        <p className="text-xl text-gray-600 mb-8">Welcome to the volunteering platform</p>
+        <div className="space-x-4">
+          <a 
+            href="/login" 
+            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition-all duration-200"
+          >
+            Login
+          </a>
+          <a 
+            href="/register" 
+            className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-xl font-semibold transition-all duration-200"
+          >
+            Register
+          </a>
+        </div>
+      </div>
     </div>
   );
 }
+
+export default Home;
